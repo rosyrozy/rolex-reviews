@@ -1,0 +1,11 @@
+[build]
+  publish = "_site"
+  command = "jekyll build"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+[context.production.environment]
+  JEKYLL_ENV = "production"

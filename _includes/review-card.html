@@ -1,0 +1,24 @@
+<a class="review-card" href="{{ review.url | relative_url }}"
+   data-type="{{ review.type }}"
+   data-genre="{{ review.genre | downcase }}"
+   data-year="{{ review.year }}">
+  <div class="card-poster-wrap">
+    <img
+      class="card-poster"
+      src="{{ '/assets/images/placeholder.svg' | relative_url }}"
+      data-tmdb-id="{{ review.tmdb_id }}"
+      data-tmdb-type="{{ review.type | default: 'movie' }}"
+      alt="{{ review.film_title }} poster"
+      loading="lazy"
+    />
+    <div class="card-score">{{ review.score }}<span>/10</span></div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="card-genre">{{ review.genre }}</span>
+      <span class="card-year">{{ review.year }}</span>
+    </div>
+    <h2 class="card-title">{{ review.film_title }}</h2>
+    <p class="card-excerpt">{{ review.excerpt_short }}</p>
+  </div>
+</a>

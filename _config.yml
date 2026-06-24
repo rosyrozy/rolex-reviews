@@ -1,0 +1,23 @@
+title: Rolex Reviews
+description: Film and TV reviews by Alex
+baseurl: ""
+url: ""
+
+# TMDB API key - replace with your own from themoviedb.org
+tmdb_api_key: "YOUR_TMDB_API_KEY"
+
+collections:
+  reviews:
+    output: true
+    permalink: /reviews/:slug/
+
+defaults:
+  - scope:
+      path: ""
+      type: reviews
+    values:
+      layout: review
+
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag

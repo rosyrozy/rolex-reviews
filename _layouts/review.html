@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<article class="review-page">
+  <div class="review-hero">
+    <div class="review-poster-wrap">
+      <img
+        class="review-poster"
+        src=""
+        data-tmdb-id="{{ page.tmdb_id }}"
+        data-tmdb-type="{{ page.type | default: 'movie' }}"
+        alt="{{ page.title }} poster"
+        loading="eager"
+      />
+    </div>
+    <div class="review-meta">
+      <div class="review-breadcrumb"><a href="{{ '/' | relative_url }}">← All reviews</a></div>
+      <div class="review-type-badge {{ page.type }}">{{ page.type | capitalize }}</div>
+      <h1 class="review-title">{{ page.film_title }}</h1>
+      <div class="review-subline">
+        <span class="review-year">{{ page.year }}</span>
+        {% if page.director %}<span class="sep">·</span><span class="review-director">dir. {{ page.director }}</span>{% endif %}
+        {% if page.genre %}<span class="sep">·</span><span class="review-genre">{{ page.genre }}</span>{% endif %}
+      </div>
+      <div class="review-score-block">
+        <span class="score-number">{{ page.score }}</span>
+        <span class="score-denom">/10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-body">
+    <div class="review-excerpt-lead">{{ page.excerpt_short }}</div>
+    <div class="review-content">
+      {{ content }}
+    </div>
+  </div>
+</article>

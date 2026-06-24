@@ -1,0 +1,46 @@
+---
+layout: home
+title: ""
+---
+
+<section class="homepage">
+  <div class="page-header">
+    <h1 class="page-heading">Every film and show,<br><em>rated honestly.</em></h1>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-group" id="type-filter">
+      <button class="filter-btn active" data-filter="type" data-value="all">All</button>
+      <button class="filter-btn" data-filter="type" data-value="film">Films</button>
+      <button class="filter-btn" data-filter="type" data-value="show">Shows</button>
+    </div>
+    <div class="filter-group" id="genre-filter">
+      <select class="filter-select" id="genre-select">
+        <option value="all">All genres</option>
+      </select>
+    </div>
+    <div class="filter-group" id="year-filter">
+      <select class="filter-select" id="year-select">
+        <option value="all">All years</option>
+      </select>
+    </div>
+    <div class="filter-group filter-right">
+      <select class="filter-select" id="sort-select">
+        <option value="date">Latest first</option>
+        <option value="score">Highest score</option>
+        <option value="year">Release year</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="reviews-grid" id="reviews-grid">
+    {% assign sorted_reviews = site.reviews | sort: 'date' | reverse %}
+    {% for review in sorted_reviews %}
+      {% include review-card.html %}
+    {% endfor %}
+  </div>
+
+  <div class="empty-state" id="empty-state" style="display:none;">
+    <p>No reviews match those filters yet.</p>
+  </div>
+</section>

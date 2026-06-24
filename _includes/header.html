@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="logo" href="{{ '/' | relative_url }}">
+    <span class="logo-rolex">Rolex</span><span class="logo-reviews">Reviews</span>
+  </a>
+  <nav class="site-nav">
+    <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' %} active{% endif %}">All</a>
+    <a href="{{ '/films/' | relative_url }}" class="nav-link{% if page.url contains '/films' %} active{% endif %}">Films</a>
+    <a href="{{ '/shows/' | relative_url }}" class="nav-link{% if page.url contains '/shows' %} active{% endif %}">Shows</a>
+  </nav>
+</header>
