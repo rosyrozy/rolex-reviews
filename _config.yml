@@ -4,7 +4,7 @@ baseurl: ""
 url: ""
 
 # TMDB API key - replace with your own from themoviedb.org
-tmdb_api_key: "YOUR_TMDB_API_KEY"
+tmdb_api_key: "de509006f514ce18d73b0c8d26f6c847"
 
 collections:
   reviews:
